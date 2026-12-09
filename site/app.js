@@ -278,6 +278,7 @@
   // ─── 01 · try it: roast receipts ─────────────────────────────────────────
   const ticket = $('#ticket');
   const status = $('#status');
+  const note = $('#note');
   const input = $('#target');
   // The full hint doesn't fit a phone-width box; the short one still names both inputs.
   if (matchMedia('(max-width: 600px)').matches) input.placeholder = 'PR link or owner/repo';
@@ -390,7 +391,8 @@
     show(demos[name], '', true);
     $$('.pr-row').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sample === name)));
     status.className = 'status';
-    status.textContent = HEAT[demos[name].card.heat];
+    status.textContent = '';
+    note.textContent = HEAT[demos[name].card.heat];
   }
   $$('.pr-row').forEach((b) => b.addEventListener('click', () => pickSample(b.dataset.sample)));
 
@@ -403,6 +405,7 @@
     go.disabled = true;
     go.setAttribute('aria-busy', 'true');
     ticket.classList.add('busy');
+    note.textContent = '';
     status.className = 'status';
     status.textContent = /\/pull\/|#\d+$/.test(target) ? 'Fetching the PR from GitHub…' : 'Fetching the last merged PRs from GitHub…';
     try {
